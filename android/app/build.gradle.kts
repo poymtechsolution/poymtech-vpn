@@ -1,0 +1,21 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+android {
+    namespace = "com.poymtech.vpn"
+    compileSdk = 34
+    defaultConfig {
+        applicationId = "com.poymtech.vpn"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+}
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    // TODO after UK server test: add WireGuard tunnel library
+    // implementation("com.wireguard.android:tunnel:1.0.20230706")
+}
