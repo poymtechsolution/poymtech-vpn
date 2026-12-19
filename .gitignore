@@ -1,0 +1,10 @@
+*.key
+*.conf
+clients/
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+.DS_Store

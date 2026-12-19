@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="POYMTECH VPN — a free WireGuard VPN starter. UK London first server, honest limits, privacy-first no-log design.">
+<link rel="icon" href="data:,">
+<title>POYMTECH VPN — Free UK London WireGuard Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f8; --surface:#ffffff; --surface2:#e6eef6; --ink:#0a1828; --muted:#52657a;
+  --line:#d3dfea; --teal:#07856f; --teal-ink:#ffffff; --blue:#1457d9; --amber:#9a5b00; --amber-bg:#fff3d6;
+  --hero:#081a30; --hero-ink:#f2f7fc; --hero-muted:#b9cbde; --good:#07856f; --shadow:0 18px 45px rgba(8,26,48,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06111f;--surface:#0c1d31;--surface2:#10263f;--ink:#edf4fb;--muted:#a9bdd1;--line:#213b57;--teal:#1db99a;--blue:#6ea8ff;--amber:#ffc46b;--amber-bg:#2b2110;--hero:#04101f;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.topbar{background:var(--hero);color:var(--hero-ink)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:1.02rem}
+.brand span{color:#2dd4bf}
+.topnav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{color:var(--hero-muted);text-decoration:none;font-size:.86rem;font-weight:700;padding:10px 9px;min-height:40px;display:inline-flex;align-items:center}
+.topnav a:hover{color:#fff}
+.hero{background:radial-gradient(720px 420px at 88% -10%,rgba(20,184,166,.34),transparent 62%),radial-gradient(620px 380px at -10% 110%,rgba(37,99,235,.32),transparent 60%),var(--hero);color:var(--hero-ink)}
+.hero-grid{display:grid;gap:34px;padding:42px 0 48px}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;padding:64px 0 72px}}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;color:#c9f5ec;background:rgba(255,255,255,.06)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2dd4bf;flex:none}
+h1{font-size:clamp(2.15rem,7vw,3.9rem);line-height:1.04;letter-spacing:-.03em;margin:18px 0 14px}
+h1 em{font-style:normal;color:#2dd4bf}
+.lede{color:var(--hero-muted);font-size:1.06rem;max-width:34rem;margin:0 0 24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:.95rem}
+.btn-primary{background:#0d9488;color:#fff}
+.btn-primary:hover{background:#0f766e}
+.btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(255,255,255,.32)}
+.btn-light{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--hero-muted);font-size:.88rem;font-weight:600}
+.hero-points li::before{content:"✓ ";color:#2dd4bf;font-weight:800}
+/* phone preview */
+.phone{max-width:340px;width:100%;margin:0 auto;background:#0a2038;border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:20px;box-shadow:var(--shadow);color:#eef6fd}
+.phone-head{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#9fb6cc;font-weight:700}
+.phone h2{font-size:1.25rem;margin:14px 0 2px;letter-spacing:-.01em}
+.phone .sub{color:#9fb6cc;font-size:.86rem;margin:0}
+.ring{width:148px;height:148px;margin:24px auto 8px;border-radius:50%;border:10px solid rgba(45,212,191,.18);display:grid;place-items:center;text-align:center}
+.ring strong{font-size:1.02rem;display:block}
+.ring small{color:#9fb6cc;font-weight:700}
+.phone-server{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 14px;margin:16px 0}
+.phone-server b{display:block}
+.phone-server small{color:#9fb6cc}
+.code{font-family:"IBM Plex Mono",monospace;font-weight:600;background:rgba(45,212,191,.16);color:#5eead4;border-radius:8px;padding:5px 8px;font-size:.8rem}
+.connect{width:100%}
+.preview-note{font-size:.78rem;color:#fcd9a0;text-align:center;margin:12px 0 0}
+section{padding:44px 0 8px}
+.sec-head{max-width:44rem;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.55rem,4.5vw,2.2rem);letter-spacing:-.025em;margin:0 0 8px;line-height:1.15}
+.sec-head p{color:var(--muted);margin:0}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 7px;font-size:1.02rem}
+.card p{color:var(--muted);margin:0;font-size:.93rem}
+.num{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600;font-size:.85rem;display:block;margin-bottom:10px}
+/* servers */
+.server-layout{display:grid;gap:14px}
+@media(min-width:860px){.server-layout{grid-template-columns:1.1fr .9fr;align-items:start}}
+.server-list{display:grid;gap:10px}
+.server{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
+.server:hover{border-color:var(--teal)}
+.server[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.server .cc{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--surface2);border-radius:9px;padding:7px 9px;font-size:.82rem;flex:none}
+.server .where{flex:1;min-width:0}
+.server .where b{display:block}
+.server .where small{color:var(--muted)}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 9px;flex:none}
+.tag-free{background:#d9f5ec;color:#046a57}
+.tag-soon{background:var(--surface2);color:var(--muted)}
+@media(prefers-color-scheme:dark){.tag-free{background:#0b352c;color:#5eead4}}
+.detail{position:sticky;top:14px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0;font-size:.92rem}
+.detail dt{color:var(--muted);font-weight:700}
+.detail dd{margin:0;font-weight:700}
+.notice{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:16px;padding:16px 18px;color:var(--ink)}
+.notice b{color:var(--amber)}
+.notice p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+/* table-like honest limits */
+.limits{display:grid;gap:14px}
+@media(min-width:760px){.limits{grid-template-columns:1fr 1fr}}
+.limits ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:.93rem;color:var(--muted)}
+.limits li{padding-left:24px;position:relative}
+.can li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.cannot li::before{content:"✕";position:absolute;left:0;color:#d9534f;font-weight:800}
+/* roadmap */
+.progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.progress i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#0d9488,#2563eb);border-radius:999px}
+.steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.steps li{display:flex;gap:13px;padding:13px 0;border-top:1px solid var(--line);font-size:.94rem}
+.steps li:first-child{border-top:0}
+.state{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--surface2);color:var(--muted);margin-top:1px}
+.state.done{background:#0d9488;color:#fff}
+.state.next{background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber)}
+.steps small{display:block;color:var(--muted)}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:16px 18px;min-height:52px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--teal);font-size:1.15rem}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--muted);font-size:.93rem}
+.founder{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.avatar{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#0d9488,#1457d9);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none}
+footer{margin-top:52px;background:var(--hero);color:var(--hero-muted);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:grid;gap:10px}
+footer b{color:#fff}
+footer p{margin:0;font-size:.88rem;max-width:46rem}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.86em}
+@media(max-width:560px){.topnav{display:none}.hero-grid{padding-top:34px}section{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">POYMTECH <span>VPN</span></div>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#servers">Servers</a><a href="#privacy">Privacy</a><a href="#limits">Honest limits</a><a href="#download">App</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> Free starter · UK London first server · in setup</span>
+      <h1>Change your location. <em>Protect your connection.</em></h1>
+      <p class="lede">POYMTECH VPN is a free WireGuard VPN being built in the open — starting with one free server in London, United Kingdom, with more countries to follow as capacity grows.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#servers">See the free server</a>
+        <a class="btn btn-ghost" href="#download">Android app status</a>
+      </div>
+      <ul class="hero-points">
+        <li>WireGuard protocol</li>
+        <li>No-log design</li>
+        <li>Free to start</li>
+        <li>Built for Android first</li>
+      </ul>
+    </div>
+
+    <div class="phone" aria-label="App preview">
+      <div class="phone-head"><span>POYMTECH VPN</span><span>PREVIEW</span></div>
+      <h2>Your connection</h2>
+      <p class="sub">App interface preview</p>
+      <div class="ring"><div><strong id="ringState">Not connected</strong><small id="ringSub">UK London selected</small></div></div>
+      <div class="phone-server">
+        <div><b id="phoneWhere">London, United Kingdom</b><small id="phoneMeta">Free server · WireGuard</small></div>
+        <span class="code" id="phoneCode">GB</span>
+      </div>
+      <button class="btn btn-primary connect" id="connectBtn" type="button">Connect — preview</button>
+      <p class="preview-note" id="previewNote">Preview only: the live connection switches on after the UK server setup and testing are complete.</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="servers">
+    <div class="sec-head">
+      <h2>Servers: one free country first, honestly</h2>
+      <p>A VPN can only put you in a country where it runs a real server. The free plan starts with <strong>UK London</strong> on a free-tier cloud server. Other countries are planned expansion — they are not live yet, and this page will not pretend otherwise.</p>
+    </div>
+    <div class="server-layout">
+      <div class="server-list" id="serverList" role="group" aria-label="Choose a server country"></div>
+      <div class="card detail" aria-live="polite">
+        <span class="tag tag-free" id="detailTag">Free · first server</span>
+        <h3 id="detailTitle" style="font-size:1.3rem;margin-top:12px">London, United Kingdom</h3>
+        <p id="detailText">The first POYMTECH VPN server. Once setup is finished, connecting here makes websites see a UK (London) IP address instead of your real one.</p>
+        <dl>
+          <dt>Protocol</dt><dd>WireGuard</dd>
+          <dt>Plan</dt><dd id="detailPlan">Free</dd>
+          <dt>Status</dt><dd id="detailStatus">In setup — Oracle free server next</dd>
+          <dt>Best for</dt><dd id="detailUse">UK websites, safer public Wi-Fi</dd>
+        </dl>
+        <div class="notice">
+          <b>Please read before you rely on it</b>
+          <p>Free servers have limited speed and capacity, and some websites block known VPN IP addresses. POYMTECH VPN improves privacy — it does not make anyone invisible or “undetectable”.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>How it will work</h2><p>Three simple steps once the UK server is live and tested.</p></div>
+    <div class="grid grid-3">
+      <div class="card"><span class="num">STEP 1</span><h3>Install the Android app</h3><p>Download the POYMTECH VPN app (APK first, Play Store later) and open it on your phone.</p></div>
+      <div class="card"><span class="num">STEP 2</span><h3>Pick a country</h3><p>Choose UK London on the free plan. More countries unlock as new servers are added.</p></div>
+      <div class="card"><span class="num">STEP 3</span><h3>Tap Connect</h3><p>Your traffic travels through an encrypted WireGuard tunnel, and websites see the server’s location instead of yours.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Built on a strong, standard foundation</h2><p>No invented “AI-proof” technology — the same proven building blocks serious VPNs use, configured carefully.</p></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>WireGuard protocol</h3><p>Modern, fast, audited encryption with a small codebase — the current industry standard for VPN speed and security.</p></div>
+      <div class="card"><h3>Kill switch design</h3><p>The app is designed to block traffic if the tunnel drops, so your real IP address is not exposed by accident.</p></div>
+      <div class="card"><h3>DNS leak protection</h3><p>DNS requests are designed to stay inside the tunnel, so your browsing lookups don’t leak to your network provider.</p></div>
+      <div class="card"><h3>Android VpnService</h3><p>The app uses Android’s official VPN framework — no root needed, and Android shows you clearly when the VPN is on.</p></div>
+      <div class="card"><h3>Per-user keys</h3><p>Each user gets their own WireGuard key pair. Private keys stay on the phone; the server only knows the public key.</p></div>
+      <div class="card"><h3>Open project structure</h3><p>Website, server setup script and Android app source live in a GitHub-ready project, so the build can be inspected and improved.</p></div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="sec-head"><h2>Privacy: no-log by design</h2><p>“No-log” is a design and configuration choice, not magic. Here is exactly what it means for this project.</p></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>What the server is configured not to keep</h3>
+        <div class="limits"><ul class="can">
+          <li>No browsing history or visited websites</li>
+          <li>No DNS query logs</li>
+          <li>No connection timestamps kept for tracking</li>
+          <li>No selling or sharing of user data</li>
+          <li>WireGuard itself stores no session history by default</li>
+        </ul></div>
+      </div>
+      <div class="card">
+        <h3>What any VPN server must see to work</h3>
+        <div class="limits"><ul class="cannot">
+          <li>Your real IP address while you are connected — it has to know where to send replies</li>
+          <li>That traffic is passing through, and roughly how much</li>
+          <li>The cloud provider hosting the server can see the server exists</li>
+          <li>Websites you log into still know it is your account</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="sec-head"><h2>Honest limits — no false promises</h2><p>Many VPN adverts promise “100% anonymous” and “completely undetectable”. That is not true of any VPN, including this one.</p></div>
+    <div class="limits">
+      <div class="card can"><h3>POYMTECH VPN can</h3><ul>
+        <li>Make websites see a UK London IP address</li>
+        <li>Encrypt your traffic on public Wi-Fi</li>
+        <li>Hide your browsing from your local network and ISP</li>
+        <li>Help reach content available in the server’s country</li>
+      </ul></div>
+      <div class="card cannot"><h3>It cannot promise</h3><ul>
+        <li>100% anonymity — no VPN can</li>
+        <li>Being undetectable: some sites detect and block VPN IPs</li>
+        <li>Bypassing every bot check, captcha or account restriction</li>
+        <li>Unlimited speed on a free server</li>
+        <li>Protection if you log into your own accounts or download malware</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="sec-head"><h2>Download &amp; app status</h2><p>The Android app skeleton is built. The installable APK comes after the UK server is live and tested on a real phone — releasing an app before that would give you a button that connects to nothing.</p></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Android app</h3>
+        <p>Kotlin app using Android <span class="mono">VpnService</span>, with the country list (UK free; USA, Germany, Netherlands, Canada, Japan, Australia coming) and WireGuard config import in development.</p>
+        <p style="margin-top:14px"><button class="btn btn-light" type="button" disabled aria-disabled="true" style="opacity:.65;cursor:not-allowed">APK coming after UK server test</button></p>
+      </div>
+      <div class="card">
+        <h3>What happens next</h3>
+        <p><strong>40% of the free starter is built.</strong></p>
+        <div class="progress" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Starter build progress"><i></i></div>
+        <ul class="steps">
+          <li><span class="state done">✓</span><div><strong>Website + project structure</strong><small>This page, README, server script, Android skeleton.</small></div></li>
+          <li><span class="state next">2</span><div><strong>Oracle Cloud free account — UK London</strong><small>Needs the founder’s signup and card verification (free tier; card is for identity check).</small></div></li>
+          <li><span class="state">3</span><div><strong>Install WireGuard server</strong><small>Run the included Ubuntu setup script, open UDP port 51820.</small></div></li>
+          <li><span class="state">4</span><div><strong>Test on a real phone</strong><small>Confirm UK IP, DNS leak check, kill switch behaviour.</small></div></li>
+          <li><span class="state">5</span><div><strong>Release free APK</strong><small>Then expand countries as servers are added.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>Questions, answered straight</h2></div>
+    <details><summary>Is POYMTECH VPN really free?</summary><p>The starter is free: one UK London server on a free-tier cloud instance, a free website and a free Android app. Free capacity is limited, so speed and the number of users will be limited too. More countries need more servers, which cost money — that is why they are marked “coming”, not promised today.</p></details>
+    <details><summary>Can websites still detect that I am using a VPN?</summary><p>Yes, sometimes. Websites can recognise IP addresses that belong to cloud servers and VPNs, and some block them or show extra checks. No honest VPN can guarantee to be undetectable by every bot or AI system.</p></details>
+    <details><summary>Does it make me 100% anonymous?</summary><p>No. A VPN hides your IP address from websites and encrypts your traffic from your local network, but accounts you log into, cookies, and your device fingerprint can still identify you. Treat it as a strong privacy layer, not invisibility.</p></details>
+    <details><summary>Which countries are available?</summary><p>UK London is the first free server, currently in setup. USA, Germany, Netherlands, Canada, Japan and Australia are planned expansion countries and will be marked live here only when a real server exists in each place.</p></details>
+    <details><summary>When can I download the app?</summary><p>After the UK server is running and the connection is tested end-to-end on Android. The app source skeleton already exists in the project; the APK release is step 5 of the roadmap above.</p></details>
+  </section>
+
+  <section>
+    <div class="card founder">
+      <div class="avatar" aria-hidden="true">AB</div>
+      <div>
+        <h3 style="margin:0 0 4px">Built by Abubakar Muhammad Basheer</h3>
+        <p style="color:var(--muted);margin:0;max-width:42rem">Founder of POYMTECHSolution, Ilorin, Kwara State, Nigeria. POYMTECH VPN is part of a family of free tools — including POYMTECH Free Courses and POYMTECH Teachers — built to give everyday people useful technology without a paywall first.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>POYMTECH VPN</b> · Free WireGuard starter · UK London first</div>
+    <p>Privacy tool, not a guarantee of anonymity. Use it lawfully and respect the terms of the services you visit. Server status on this page is updated as each country genuinely goes live.</p>
+    <p>© 2026 POYMTECHSolution · Founder: Abubakar Muhammad Basheer</p>
+  </div>
+</footer>
+
+<script>
+var servers=[
+ {cc:"GB",country:"United Kingdom",city:"London",tag:"Free · first server",tagClass:"tag-free",plan:"Free",status:"In setup — Oracle free server next",use:"UK websites, safer public Wi-Fi",text:"The first POYMTECH VPN server. Once setup is finished, connecting here makes websites see a UK (London) IP address instead of your real one."},
+ {cc:"US",country:"United States",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs a US server",use:"US websites and services",text:"Planned expansion country. It becomes available only when a real server is running in the United States — not before."},
+ {cc:"DE",country:"Germany",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs a Germany server",use:"EU websites, privacy-friendly jurisdiction",text:"Planned expansion country. It becomes available only when a real server is running in Germany — not before."},
+ {cc:"NL",country:"Netherlands",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs a Netherlands server",use:"EU websites, fast European routes",text:"Planned expansion country. It becomes available only when a real server is running in the Netherlands — not before."},
+ {cc:"CA",country:"Canada",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs a Canada server",use:"Canadian websites and services",text:"Planned expansion country. It becomes available only when a real server is running in Canada — not before."},
+ {cc:"JP",country:"Japan",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs a Japan server",use:"Japanese websites, Asia routes",text:"Planned expansion country. It becomes available only when a real server is running in Japan — not before."},
+ {cc:"AU",country:"Australia",city:"Coming soon",tag:"Coming",tagClass:"tag-soon",plan:"Free expansion",status:"Planned — needs an Australia server",use:"Australian websites and services",text:"Planned expansion country. It becomes available only when a real server is running in Australia — not before."}
+];
+var list=document.getElementById('serverList');
+function select(i){
+  var s=servers[i],btns=list.children;
+  for(var j=0;j<btns.length;j++)btns[j].setAttribute('aria-pressed',j===i?'true':'false');
+  document.getElementById('detailTag').textContent=s.tag;
+  document.getElementById('detailTag').className='tag '+s.tagClass;
+  document.getElementById('detailTitle').textContent=(s.city==='Coming soon'?'':s.city+', ')+s.country;
+  document.getElementById('detailText').textContent=s.text;
+  document.getElementById('detailPlan').textContent=s.plan;
+  document.getElementById('detailStatus').textContent=s.status;
+  document.getElementById('detailUse').textContent=s.use;
+  document.getElementById('phoneWhere').textContent=(s.city==='Coming soon'?'':s.city+', ')+s.country;
+  document.getElementById('phoneMeta').textContent=(i===0?'Free server':'Coming soon')+' · WireGuard';
+  document.getElementById('phoneCode').textContent=s.cc;
+  document.getElementById('ringSub').textContent=(i===0?'UK London':s.country)+' selected';
+  document.getElementById('ringState').textContent='Not connected';
+  document.getElementById('connectBtn').textContent='Connect — preview';
+  document.getElementById('previewNote').textContent=i===0
+    ?'Preview only: the live connection switches on after the UK server setup and testing are complete.'
+    :'Preview only: '+s.country+' is not live yet — it needs a real server there first.';
+}
+servers.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.type='button';b.className='server';b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.innerHTML='<span class="cc">'+s.cc+'</span><span class="where"><b>'+s.country+'</b><small>'+s.city+' · WireGuard</small></span><span class="tag '+s.tagClass+'">'+(i===0?'Free':'Coming')+'</span>';
+  b.addEventListener('click',function(){select(i);});
+  list.appendChild(b);
+});
+document.getElementById('connectBtn').addEventListener('click',function(){
+  document.getElementById('ringState').textContent='Waiting for server';
+  this.textContent='Selected — setup pending';
+  document.getElementById('previewNote').textContent='This is a preview, not a live connection. Your IP address has not changed. The real Connect button arrives with the APK after the UK server test.';
+});
+</script>
+</body>
+</html>
